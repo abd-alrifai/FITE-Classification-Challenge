@@ -36,11 +36,28 @@ pip install -r requirements.txt
 ```
 
 ### 2. Download the dataset
-The dataset is tracked with [DVC](https://dvc.org/) and is not stored directly in this repository to avoid uploading large files to GitHub. To download the data, run the following two commands:
+The dataset is tracked with [DVC](https://dvc.org/) and is not stored directly 
+in this repository to avoid uploading large files to GitHub. 
+To download the data, run the following command:
+
 ```bash
 dvc pull
 ```
-This will restore the `data/` folder with `train_data.csv` and `test_data.csv` to your local machine.
+
+If prompted for credentials, create a free account at [dagshub.com](https://dagshub.com),
+then run:
+
+```bash
+dvc remote modify origin --local auth basic
+dvc remote modify origin --local user YOUR_DAGSHUB_USERNAME
+dvc remote modify origin --local password YOUR_DAGSHUB_TOKEN
+dvc pull
+```
+
+> Get your token from: https://dagshub.com/user/settings/tokens
+
+This will restore the `data/` folder with `train_data.csv` and `test_data.csv` 
+to your local machine.
 
 ##  Run the Solution
 Open and run all cells in order (Cell 1 → Cell 8):
