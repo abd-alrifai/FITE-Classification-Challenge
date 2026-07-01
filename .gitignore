@@ -1,1 +1,19 @@
-/data
+# Data (managed by DVC)
+data/
+
+# MLflow
+mlflow.db
+mlartifacts/
+
+# CatBoost logs
+catboost_info/
+
+# Submissions
+submission*.csv
+submissions/
+
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
